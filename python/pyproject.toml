@@ -1,0 +1,17 @@
+[project]
+name = "scd2-procedure-generator"
+version = "0.1.0"
+description = "SCD2 Fact Load Procedure Generator - Generates Snowflake stored procedures for loading facts with late-arrival handling"
+requires-python = ">=3.8"
+dependencies = [
+    "snowflake-connector-python>=3.0.0",
+    "PyYAML>=6.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]
+only-include = ["generate_scd2_fact_loader.py"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

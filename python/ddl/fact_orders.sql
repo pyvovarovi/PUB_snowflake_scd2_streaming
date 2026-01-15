@@ -1,0 +1,23 @@
+CREATE OR REPLACE TABLE analytics.fact_orders (
+    order_key INTEGER AUTOINCREMENT,
+    order_id INTEGER,
+    product_key INTEGER,
+    product_id INTEGER,
+    customer_id INTEGER,
+    quantity INTEGER,
+    unit_price DECIMAL(10,2),
+    total_amount DECIMAL(10,2),
+    order_date TIMESTAMP_NTZ,
+    received_date TIMESTAMP_NTZ,
+    processed_date TIMESTAMP_NTZ,
+    is_late_arriving BOOLEAN,
+    days_late INTEGER,
+    original_product_key INTEGER,
+    reprocessed_count INTEGER DEFAULT 0,
+    dimension_version_match VARCHAR(20),
+    order_status VARCHAR(20),
+    inserted_at TIMESTAMP_NTZ DEFAULT CURRENT_TIMESTAMP(),
+    updated_at TIMESTAMP_NTZ DEFAULT CURRENT_TIMESTAMP(),
+    CONSTRAINT pk_order_key PRIMARY KEY (order_key),
+    CONSTRAINT fk_product_key FOREIGN KEY (product_key) REFERENCES analytics.dim_product(product_key)
+);

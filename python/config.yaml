@@ -1,0 +1,41 @@
+# Configuration for SCD2 Fact Load Procedure Generator
+
+# Mode: 'ddl' to parse from DDL files, 'snowflake' to extract from Snowflake
+mode: ddl
+
+# Snowflake connection (only needed if mode=snowflake)
+snowflake:
+  account: "your_account"
+  user: "your_user"
+  password: "your_password"
+  warehouse: "COMPUTE_WH"
+  database: "ANALYTICS_DB"
+  schema: "ANALYTICS"
+  role: "DATA_ENGINEER"
+
+# Fact table configuration
+fact_table:
+  schema: "analytics"
+  name: "fact_orders"
+  ddl_file: "ddl/fact_orders.sql"  # Path to DDL file
+
+# Dimension table configuration
+dimension_table:
+  schema: "analytics"
+  name: "dim_product"
+  ddl_file: "ddl/dim_product.sql"  # Path to DDL file
+
+# Relationship mapping
+relationship:
+  fact_fk_column: "product_key"           # Surrogate key in fact
+  fact_business_key: "product_id"         # Business key in fact
+  fact_date_column: "order_date"          # Date for temporal join
+  dimension_sk: "product_key"             # Surrogate key in dimension
+  dimension_business_key: "product_id"    # Business key in dimension
+  dimension_valid_from: "valid_from"      # SCD2 valid_from column
+  dimension_valid_to: "valid_to"          # SCD2 valid_to column
+
+# Generation options
+fallback_strategy: "three_tier"  # Options: 'three_tier', 'exact_only'
+include_monitoring: true
+include_correction_proc: true
